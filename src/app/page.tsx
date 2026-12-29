@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { HydrateClient } from "@/trpc/server";
 import PortfolioClient from "@/app/_components/portfolio-client";
 import { siteConfig } from "@/lib/seo";
 
@@ -11,10 +10,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Home() {
-  return (
-    <HydrateClient>
-      <PortfolioClient />
-    </HydrateClient>
-  );
+export default function Home() {
+  return <PortfolioClient />;
 }
