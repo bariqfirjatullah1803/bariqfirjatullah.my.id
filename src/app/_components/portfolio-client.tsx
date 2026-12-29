@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   FiMail,
   FiPhone,
@@ -626,7 +627,13 @@ const PortfolioClient: React.FC = () => {
           <p className="text-sm text-ink-muted">
             © 2026 Bariq Firjatullah · Full-Stack Developer · Malang, Indonesia
           </p>
-          <div className="flex gap-4">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy"
+              className="text-sm text-ink-muted transition hover:text-brand-700"
+            >
+              Privacy
+            </Link>
             <a
               href={contactInfo.linkedin}
               target="_blank"

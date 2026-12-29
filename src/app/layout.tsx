@@ -4,7 +4,6 @@ import { type Metadata, type Viewport } from "next";
 import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-import { TRPCReactProvider } from "@/trpc/react";
 import React from "react";
 import { personJsonLd, siteConfig } from "@/lib/seo";
 
@@ -88,7 +87,7 @@ export default function RootLayout({
             __html: JSON.stringify(personJsonLd),
           }}
         />
-        <TRPCReactProvider>{children}</TRPCReactProvider>
+        {children}
         <GoogleAnalytics gaId={siteConfig.googleAnalyticsId} />
       </body>
     </html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bariqfirjatullah-my-id",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "bariqfirjatullah.my.id", "custom_domain": true },
+    { "pattern": "www.bariqfirjatullah.my.id", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Hanya halaman HTML yang lewat Worker, untuk mengalihkan www dan http. Tambahkan halaman baru di sini.
+    "run_worker_first": ["/", "/privacy"]
+  }
+}
